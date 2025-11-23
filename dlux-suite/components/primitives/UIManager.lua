@@ -31,6 +31,13 @@ end
 ---------------------------------------
 -- UIManager
 ---------------------------------------
+---@class UIManager
+---@field rootCtrl UIRoot
+---@field hoverCtrl UIControl | nil
+---@field focusCtrl UIControl | nil
+---@field holdCtrl UIControl | nil
+---@field lastClickCtrl UIControl | nil
+---@field lastClickTime number
 local UIManager = class("UIManager", {
     rootCtrl = nil,
     hoverCtrl = nil,
@@ -45,6 +52,7 @@ local UIManager = class("UIManager", {
 -- get a UIManager instance
 -- @return UIManager
 ---------------------------------------
+---@return self
 function UIManager:getInstance()
     if not UIManager.instance then
         UIManager.instance = UIManager:new()

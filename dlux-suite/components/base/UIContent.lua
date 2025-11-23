@@ -20,7 +20,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-]]--
+]] --
+
+local UIControl = require("dlux-suite.components.primitives.UIControl")
+local UIScrollBar = require("dlux-suite.components.base.UIScrollBar")
+
 
 -------------------------------------
 -- UIContent
@@ -30,6 +34,12 @@ SOFTWARE.
 -- content:setSize(100, 100) -- set frame size
 -- content:setContentSize(450, 450) -- set content size
 -------------------------------------
+---@class UIContent: UIControl
+---@field backgroundColor table<number, number, number, number>
+---@field barSize number
+---@field contentCtrl UIControl
+---@field vBar UIScrollBar
+---@field hBar UIScrollBar
 local UIContent = UIControl:extend("UIContent", {
     backgroundColor = nil,
     barSize = 12,
@@ -87,7 +97,7 @@ function UIContent:onDraw()
     local r, g, b, a = love.graphics.getColor()
     local color = self.backgroundColor
     love.graphics.setColor(color[1], color[2], color[3], color[4])
-    love.graphics.rectangle("fill", box:getX(), box:getY(), box:getWidth(), box:getHeight())
+    love.graphics.rectangle("fill", box.left, box.top, box.w, box.h)
     love.graphics.setColor(r, g, b, a)
 end
 
@@ -96,11 +106,13 @@ end
 -- on mouse wheel move
 -------------------------------------
 function UIContent:onWheelMove(x, y)
-    if x ~= 0 and self:getWidth() > self.contentCtrl:getWidth() then
+    local w, h = self:getSize()
+    local cW, cH = self.contentCtrl:getSize()
+    if x ~= 0 and w > cW then
         return false
     end
 
-    if y ~= 0 and self:getHeight() > self.contentCtrl:getHeight() then
+    if y ~= 0 and h > cH then
         return false
     end
 
@@ -123,7 +135,7 @@ end
 -------------------------------------
 function UIContent:onVBarScroll(ratio)
     local offset = -ratio * self:getContentHeight()
-    self.contentCtrl:setY(offset)
+    self.contentCtrl:setPos(nil, offset)
 end
 
 -------------------------------------
@@ -132,7 +144,7 @@ end
 -------------------------------------
 function UIContent:onHBarScroll(ratio)
     local offset = -ratio * self:getContentWidth()
-    self.contentCtrl:setX(offset)
+    self.contentCtrl:setPos(offset)
 end
 
 -------------------------------------
@@ -147,7 +159,7 @@ end
 -- (override)
 -------------------------------------
 function UIContent:setWidth(width)
-    UIControl.setWidth(self, width)
+    UIControl.setSize(self, width)
     self:resetBar()
 end
 
@@ -155,7 +167,7 @@ end
 -- (override)
 -------------------------------------
 function UIContent:setHeight(height)
-    UIControl.setHeight(self, height)
+    UIControl.setSize(self, nil, height)
     self:resetBar()
 end
 
@@ -191,7 +203,8 @@ end
 -- @treturn number width
 -------------------------------------
 function UIContent:getContentWidth()
-    return self.contentCtrl:getWidth()
+    local w = self.contentCtrl:getSize()
+    return w
 end
 
 -------------------------------------
@@ -199,7 +212,8 @@ end
 -- @treturn number height
 -------------------------------------
 function UIContent:getContentHeight()
-    return self.contentCtrl:getHeight()
+    local _, h = self.contentCtrl:getSize()
+    return h
 end
 
 -------------------------------------
@@ -217,7 +231,7 @@ end
 -- @number x
 -------------------------------------
 function UIContent:setContentOffsetX(x)
-    self.contentCtrl:setX(x)
+    self.contentCtrl:setPos(x)
     self:resetBar()
 end
 
@@ -226,7 +240,7 @@ end
 -- @number y
 -------------------------------------
 function UIContent:setContentOffsetY(y)
-    self.contentCtrl:setY(y)
+    self.contentCtrl:setPos(nil, y)
     self:resetBar()
 end
 
@@ -247,16 +261,17 @@ end
 -------------------------------------
 -- reset bar size & position
 -------------------------------------
-function UIControl:resetBar()
-    self.vBar:setSize(self.barSize, self:getHeight() - self.barSize)
-    self.vBar:setPos(self:getWidth() - self.barSize, 0)
+function UIContent:resetBar()
+    local w, h = self:getSize()
+    self.vBar:setSize(self.barSize, h - self.barSize)
+    self.vBar:setPos(w - self.barSize, 0)
 
-    self.hBar:setSize(self:getWidth() - self.barSize, self.barSize)
-    self.hBar:setPos(0, self:getHeight() - self.barSize)
+    self.hBar:setSize(w - self.barSize, self.barSize)
+    self.hBar:setPos(0, h - self.barSize)
 
     local cw, ch = self:getContentSize()
-    self.vBar:setRatio(ch/self:getHeight())
-    self.hBar:setRatio(cw/self:getWidth())
+    self.vBar:setRatio(ch / h)
+    self.hBar:setRatio(cw / w)
 end
 
 return UIContent

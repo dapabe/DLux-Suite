@@ -4,10 +4,11 @@ local type         = type
 local tostring     = tostring
 local setmetatable = setmetatable
 
+
 local _class
-local baseMt       = {}
-local _instances   = setmetatable({}, { __mode = 'k' })
-local _classes     = setmetatable({}, { __mode = 'k' })
+local baseMt     = {}
+local _instances = setmetatable({}, { __mode = 'k' })
+local _classes   = setmetatable({}, { __mode = 'k' })
 
 local function assert_class(class, method)
     assert(_classes[class], ('Wrong method call. Expected class:%s.'):format(method))
@@ -127,4 +128,7 @@ class._VERSION     = '30log v1.0.0'
 class._URL         = 'http://github.com/Yonaba/30log'
 class._LICENSE     = 'MIT LICENSE <http://www.opensource.org/licenses/mit-license.php>'
 
-return setmetatable(class, { __call = function(_, ...) return _class(...) end })
+---@param name string
+---@param ... any
+---@return self
+return setmetatable(class, { __call = function(name, ...) return _class(...) end })

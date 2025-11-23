@@ -28,11 +28,16 @@ SOFTWARE.
 -- UIRoot
 -- ui root control
 -------------------------------------
+---@class UIRoot: UIControl
+---@field coreContainer UIControl
+---@field popupContainer UIControl
+---@field optionContainer UIControl
+---@field tipContainer UIControl
 local UIRoot = UIControl:extend("UIRoot", {
-    coreContainer,
-    popupContainer,
-    optionContainer,
-    tipContainer,
+    coreContainer = nil,
+    popupContainer = nil,
+    optionContainer = nil,
+    tipContainer = nil,
 })
 
 -------------------------------------

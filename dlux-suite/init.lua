@@ -1,5 +1,10 @@
-_G.class = require("dlux-suite.libs.log30.init")
-_G.Yoga = require("dlux-suite.libs.luyoga.init")
+package.path = package.path .. ";./dlux-suite/libs/?.lua;./dlux-suite/libs/?/init.lua"
+package.cpath = package.cpath .. ";./dlux-suite/libs/?.so;./dlux-suite/libs/?.dll"
+
+
+
+_G.class = require("log30")
+_G.Yoga = require("luyoga")
 
 require("dlux-suite.components.primitives.UIDefine")
 
@@ -14,20 +19,45 @@ _G.UIControl = require "dlux-suite.components.primitives.UIControl"
 _G.UIRoot = require "dlux-suite.components.primitives.UIRoot"
 _G.UIManager = require "dlux-suite.components.primitives.UIManager"
 
-_G.UILabel = require "dlux-suite.components.UILabel"
-_G.UIButton = require "dlux-suite.components.UIButton"
-_G.UIImage = require "dlux-suite.components.UIImage"
-_G.UIScrollBar = require "dlux-suite.components.UIScrollBar"
-_G.UIContent = require "dlux-suite.components.UIContent"
-_G.UICheckBox = require "dlux-suite.components.UICheckBox"
-_G.UIProgressBar = require "dlux-suite.components.UIProgressBar"
-_G.UIEditText = require "dlux-suite.components.UIEditText"
 
-
-local Pressable = UIButton:new()
+local formatting
+_G.printTable = function(tbl, indent)
+    if not indent then indent = 1 end
+    for k, v in pairs(tbl) do
+        formatting = string.rep("  ", indent) .. k .. ": "
+        if type(v) == "table" then
+            if #v > 0 then
+                print(formatting .. "{")
+                printTable(v, indent + 1)
+                print(formatting.rep("  ", indent) .. "}")
+            else
+                print(formatting .. "{}")
+            end
+        elseif type(v) == 'boolean' then
+            print(formatting .. tostring(v))
+        elseif type(v) == "string" then
+            print(formatting .. '"' .. v .. '"')
+        elseif type(v) == "number" then
+            print(formatting .. v)
+        else
+            print(formatting .. ("<%s>"):format(type(v)))
+        end
+    end
+end
 
 
 
 return {
-    Pressable
+    UInputManager = UIManager,
+    UIRoot = UIRoot,
+    GUI = {
+        UIButton = require "dlux-suite.components.base.UIButton",
+        UILabel = require "dlux-suite.components.base.UILabel",
+        UIImage = require "dlux-suite.components.base.UIImage",
+        UIScrollBar = require "dlux-suite.components.base.UIScrollBar",
+        UIContent = require "dlux-suite.components.base.UIContent",
+        UICheckBox = require "dlux-suite.components.base.UICheckBox",
+        UIProgressBar = require "dlux-suite.components.base.UIProgressBar",
+        UIEditText = require "dlux-suite.components.base.UIEditText",
+    }
 }

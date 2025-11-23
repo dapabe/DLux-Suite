@@ -20,13 +20,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-]]--
+]] --
+local UIControl = require("dlux-suite.components.primitives.UIControl")
 
 -------------------------------------
 -- UICheckBox
 -- @usage
 -- local checkBox = UICheckBox:new()
 -------------------------------------
+---@class UICheckBox: UIControl
 local UICheckBox = UIControl:extend("UICheckBox", {
     upColor = nil,
     downColor = nil,
@@ -83,10 +85,15 @@ function UICheckBox:onDraw()
     local color = nil
 
     -- 本身
-    if self.isPressed then color = self.downColor
-    elseif self.isHoved then color = self.hoverColor
-    elseif self.enabled then color = self.upColor
-    else color = self.disableColor end
+    if self.isPressed then
+        color = self.downColor
+    elseif self.isHoved then
+        color = self.hoverColor
+    elseif self.enabled then
+        color = self.upColor
+    else
+        color = self.disableColor
+    end
 
     love.graphics.setColor(color[1], color[2], color[3], color[4])
     love.graphics.setLineWidth(1)

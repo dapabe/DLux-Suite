@@ -130,7 +130,7 @@ end
 function UIControl:clipBegin()
     if self.clip then
         local box = self:getBoundingBox()
-        self.ox, self.oy, self.ow, self.oh = clipScissor(box.x, box.y, box.w, box.h)
+        self.ox, self.oy, self.ow, self.oh = clipScissor(box.left, box.top, box.w, box.h)
     end
 end
 
@@ -147,14 +147,14 @@ end
 -- need validate layout
 -------------------------------------
 function UIControl:needValidate()
-    self.node:markDirty()
+    self.node:setHasNewLayout(true)
 end
 
 -------------------------------------
 -- validate layout
 -------------------------------------
 function UIControl:validate()
-    if not self.node:isDirty() then
+    if not self.node:getHasNewLayout() then
         return
     end
 
@@ -182,13 +182,16 @@ function UIControl:validate()
     end
 
     self.node:calculateLayout(nil, nil, Yoga.Enums.Direction.LTR)
+    self.node:setHasNewLayout(false)
 end
 
 function UIControl:getBoundingBox()
     local box = self.node.layout
+    local w, h = box:getWidth(), box:getHeight()
+    -- Checks if is nan
     return {
-        w = box:getWidth(),
-        h = box:getHeight(),
+        w = w ~= w and 0 or w,
+        h = h ~= h and 0 or h,
         left = box:getLeft(),
         top = box:getTop(),
         right = box:getRight(),
@@ -256,8 +259,8 @@ end
 -- @number y
 -------------------------------------
 function UIControl:setPos(x, y)
-    self.node.style:setPosition(Yoga.Enums.Edge.Left, x or 0)
-    self.node.style:setPosition(Yoga.Enums.Edge.Top, y or 0)
+    self.node.style:setPosition(Yoga.Enums.Edge.Left, x or self.node.layout:getLeft() or 0)
+    self.node.style:setPosition(Yoga.Enums.Edge.Top, y or self.node.layout:getTop() or 0)
     self:needValidate()
     self.events:dispatch(UI_MOVE)
 end
@@ -352,7 +355,7 @@ function UIControl:hitTest(x, y)
 
     local box = self:getBoundingBox()
     -- Check if the node is inside this position (aka Rect:contains) [deleted file from catui]
-    if x < box.x or x >= box.right or y < box.top or y >= box.bottom then
+    if not (x < box.left or x >= box.right or y < box.top or y >= box.bottom) then
         return nil
     end
 

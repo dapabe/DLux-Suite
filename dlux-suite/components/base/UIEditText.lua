@@ -21,6 +21,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ]] --
+local UIControl = require("dlux-suite.components.primitives.UIControl")
 
 -------------------------------------
 -- UIEditText
@@ -29,7 +30,7 @@ SOFTWARE.
 -- editText:setSize(120, 50)
 -- editText:setText("input")
 -------------------------------------
----@class UIEditText
+---@class UIEditText: UIControl
 local UIEditText = UIControl:extend("UIEditText", {
     backgroundColor = nil,
     focusStrokeColor = nil,

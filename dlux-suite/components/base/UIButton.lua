@@ -24,6 +24,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ]] --
 
+local UIControl = require("dlux-suite.components.primitives.UIControl")
+
+
 -------------------------------------
 -- UIButton
 -- @usage
@@ -79,8 +82,10 @@ function UIButton:initTheme(_theme)
     self.disableColor = theme.button.disableColor
     self.strokeColor = theme.button.strokeColor
     self.stroke = theme.button.stroke
-    self.font = love.graphics.newFont(theme.button.font, theme.button.fontSize)
-    self.textDrawable = love.graphics.newText(self.font, self.text)
+    if theme.button.font then
+        self.font = love.graphics.newFont(theme.button.font, theme.button.fontSize)
+        self.textDrawable = love.graphics.newText(self.font, self.text)
+    end
     self.fontColor = theme.button.fontColor
     self.iconDir = theme.button.iconDir
     self.iconAndTextSpace = theme.button.iconAndTextSpace
@@ -93,7 +98,7 @@ end
 function UIButton:onDraw()
     local box = self:getBoundingBox()
     local x, y = box.left, box.top
-    local w, h = box:getWidth(), box:getHeight()
+    local w, h = box.w, box.h
 
     local r, g, b, a = love.graphics.getColor()
     local color = nil

@@ -20,7 +20,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-]]--
+]] --
+
+local UIControl = require("dlux-suite.components.primitives.UIControl")
+local UIButton = require("dlux-suite.components.base.UIButton")
 
 -------------------------------------
 -- UIScrollBar
@@ -29,6 +32,8 @@ SOFTWARE.
 -- bar:setSize(100, 20)
 -- bar:setDir("vertical")
 -------------------------------------
+---@class UIScrollBar: UIControl
+---@field bar UIControl
 local UIScrollBar = UIControl:extend("UIScrollBar", {
     upColor = nil,
     downColor = nil,
@@ -36,7 +41,7 @@ local UIScrollBar = UIControl:extend("UIScrollBar", {
     backgroundColor = nil,
 
     dir = "vertical", --horizontal
-    ratio = 3, --bar占多少比例
+    ratio = 3,        --bar占多少比例
     bar = nil,
     barDown = false,
     barPosRatio = 0,
@@ -67,13 +72,10 @@ end
 -------------------------------------
 function UIScrollBar:onDraw()
     local box = self:getBoundingBox()
-    local x, y = box.left, box.top
-    local w, h = box:getWidth(), box:getHeight()
-
     local r, g, b, a = love.graphics.getColor()
     local color = self.backgroundColor
     love.graphics.setColor(color[1], color[2], color[3], color[4])
-    love.graphics.rectangle("fill", x, y, w, h)
+    love.graphics.rectangle("fill", box.left, box.top, box.w, box.h)
     love.graphics.setColor(r, g, b, a)
 end
 
@@ -233,12 +235,11 @@ end
 -------------------------------------
 function UIScrollBar:reset()
     local ratio = self.ratio
+    local w, h = self:getSize()
     if self.dir == "vertical" then
-        self.bar:setWidth(self:getWidth())
-        self.bar:setHeight(self:getHeight() / ratio)
+        self.bar:setSize(w, h / ratio)
     else
-        self.bar:setWidth(self:getWidth() / ratio)
-        self.bar:setHeight(self:getHeight())
+        self.bar:setSize(w / ratio, h)
     end
     self:setBarPos(self.barPosRatio)
 end
@@ -252,12 +253,12 @@ function UIScrollBar:setBarPos(ratio)
     if ratio > 1 then ratio = 1 end
 
     self.barPosRatio = ratio
+    local w, h = self:getSize()
+    local bW, bH = self.bar:getSize()
     if self.dir == "vertical" then
-        self.bar:setX(0)
-        self.bar:setY((self:getHeight() - self.bar:getHeight()) * ratio)
+        self.bar:setPos(0, (h - bH * ratio))
     else
-        self.bar:setX((self:getWidth() - self.bar:getWidth()) * ratio)
-        self.bar:setY(0)
+        self.bar:setPos(w - bW * ratio, 0)
     end
 
     self.events:dispatch(UI_ON_SCROLL, ratio)

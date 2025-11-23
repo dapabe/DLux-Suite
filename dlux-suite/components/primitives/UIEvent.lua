@@ -41,6 +41,9 @@ SOFTWARE.
 
 
 ---@class UIEvent
+---@field new fun(self: self): self
+---@field init fun(self: self)
+---@field extend fun(self: self, name: string, data: UIEvent)
 ---@field handlers {[string]: EventHandler}[]
 local UIEvent = class("UIEvent", {
     handlers = {}

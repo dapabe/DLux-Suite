@@ -32,6 +32,7 @@ end
 -- UIManager
 ---------------------------------------
 ---@class UIManager
+---@field instance self
 ---@field rootCtrl UIRoot
 ---@field hoverCtrl UIControl | nil
 ---@field focusCtrl UIControl | nil
@@ -72,6 +73,7 @@ end
 -- create root control
 -- @return UIControl
 -------------------------------------
+---@return UIRoot
 function UIManager:createRootCtrl()
     local ctrl = UIRoot:new()
     self.rootCtrl = ctrl
@@ -236,6 +238,7 @@ end
 -- set focus control
 -- @param control
 ---------------------------------------
+---@param ctrl UIControl
 function UIManager:setFocus(ctrl)
     if self.focusCtrl == ctrl then
         return

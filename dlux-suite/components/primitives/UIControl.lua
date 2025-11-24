@@ -180,8 +180,8 @@ function UIControl:validate()
         v:needValidate()
         v:validate()
     end
-
-    self.node:calculateLayout(nil, nil, Yoga.Enums.Direction.LTR)
+    local w, h = self:getSize()
+    self.node:calculateLayout(w, h, Yoga.Enums.Direction.LTR)
     self.node:setHasNewLayout(false)
 end
 
@@ -258,9 +258,11 @@ end
 -- @number x
 -- @number y
 -------------------------------------
+---@param x? number
+---@param y? number
 function UIControl:setPos(x, y)
-    self.node.style:setPosition(Yoga.Enums.Edge.Left, x or self.node.layout:getLeft() or 0)
-    self.node.style:setPosition(Yoga.Enums.Edge.Top, y or self.node.layout:getTop() or 0)
+    self.node.style:setPosition(Yoga.Enums.Edge.Left, x or self:getX() or 0)
+    self.node.style:setPosition(Yoga.Enums.Edge.Top, y or self:getY() or 0)
     self:needValidate()
     self.events:dispatch(UI_MOVE)
 end
@@ -272,6 +274,14 @@ end
 -------------------------------------
 function UIControl:getPos()
     return self.node.layout:getTop(), self.node.layout:getHeight()
+end
+
+function UIControl:getX()
+    return self.node.layout:getLeft()
+end
+
+function UIControl:getY()
+    return self.node.layout:getTop()
 end
 
 -------------------------------------
@@ -293,6 +303,14 @@ end
 -------------------------------------
 function UIControl:getSize()
     return self.node.layout:getWidth(), self.node.layout:getHeight()
+end
+
+function UIControl:getWidth()
+    return self.node.layout:getWidth()
+end
+
+function UIControl:getHeight()
+    return self.node.layout:getHeight()
 end
 
 -------------------------------------
@@ -344,6 +362,14 @@ function UIControl:isChildrenEnabled()
     return self.childrenEnabled
 end
 
+function UIControl:_contains(x, y)
+    local box = self:getBoundingBox()
+    if x < box.left or x >= box.right or y < box.top or y >= box.bottom then
+        return false
+    end
+    return true
+end
+
 -------------------------------------
 -- hit test
 -- @number x
@@ -353,9 +379,8 @@ end
 function UIControl:hitTest(x, y)
     local globalX, globalY = self:globalToLocal(x, y)
 
-    local box = self:getBoundingBox()
     -- Check if the node is inside this position (aka Rect:contains) [deleted file from catui]
-    if not (x < box.left or x >= box.right or y < box.top or y >= box.bottom) then
+    if not self:_contains(x, y) then
         return nil
     end
 

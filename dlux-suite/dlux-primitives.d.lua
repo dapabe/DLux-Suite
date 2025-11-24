@@ -23,13 +23,16 @@
 ---@field flexAlign? "auto" | "stretch" | "start" | "end" | "baseline" | "around" | "between" | "evenly"
 ---@field selfAlign? "start" | "end"
 ---@field borderRadius? table<number, number> # x/y
+---@field textAlign? "center"|"justify"|"left"|"right"
 
 --- Extra properties that not affect yoga
 ---@class DLux.Primitives.LoveStyling
 ---@field textColor? table<number, number, number, number>
 ---@field fontSize? number
+---@field font? love.Font
 ---@field bgColor? table<number, number, number, number>
 ---@field borderColor? table<number, number, number, number>
+---@field borderWidth? number
 ---@field debugOutline? boolean # Default `false`
 
 ---@class DLux.Primitives.MergedStyling: DLux.Primitives.YogaStyling, DLux.Primitives.LoveStyling

@@ -33,10 +33,27 @@ local ALIGN_MAP = {
     baseline = Yoga.Enums.Align.Baseline
 }
 
+local POSITION_MAP = {
+    absolute = Yoga.Enums.PositionType.Absolute,
+    relative = Yoga.Enums.PositionType.Relative,
+    static = Yoga.Enums.PositionType.Static
+}
+
+local DIRECTION_MAP = {
+    inherit = Yoga.Enums.Direction.Inherit,
+    LTR = Yoga.Enums.Direction.LTR,
+    RTL = Yoga.Enums.Direction.RTL
+}
+
+---@alias YOGA_STYLE_KEY "position" | "width" | "height" | "flexGrow" | "flexShrink" | "selfAlign"
+---| "flexJustify" | "flexDir" | "overflow" | "padding" | "margin" | "borderRadius" | "direction"
+
 ---@type table<string, fun(s: luyoga.Style, v: any)>
 local STYLE_MAP = {
-    w = function(s, v) s:setWidth(v) end,
-    h = function(s, v) s:setHeight(v) end,
+    position = function(s, v) s:setDisplay(POSITION_MAP[v]) end,
+    direction = function(s, v) s:setDirection(DIRECTION_MAP[v]) end,
+    width = function(s, v) s:setWidth(v) end,
+    height = function(s, v) s:setHeight(v) end,
     flexGrow = function(s, v) s:setFlexGrow(v) end,
     flexShrink = function(s, v) s:setFlexShrink(v) end,
     selfAlign = function(s, v) s:setAlignSelf(ALIGN_MAP[v]) end,
@@ -55,27 +72,20 @@ local STYLE_MAP = {
         s:setBorder(Yoga.Enums.Edge.Horizontal, v[1] or 0)
         s:setBorder(Yoga.Enums.Edge.Vertical, v[2] or 0)
     end,
-    -- pos = function (s, v)
-    --     -- s:setPositionType(Yoga.Enums.PositionType.)
-    --     s:setPosition(Yoga.Enums.Edge.All,)
-    -- end
 }
 
 ---@param style luyoga.Style
 ---@param props DLux.Primitives.YogaStyling
 local function applyNodeProps(style, props)
+    local needsRecalc = false
     for k, v in pairs(props) do
         local setter = STYLE_MAP[k]
         if setter then
             setter(style, v)
-        else
-            if k == "position" and type(v) == "table" then
-                for edge, val in ipairs(v) do
-                    style:setPosition(Yoga.Enums[edge], val)
-                end
-            end
+            needsRecalc = true
         end
     end
+    return needsRecalc
 end
 
 return applyNodeProps

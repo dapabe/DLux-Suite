@@ -2,22 +2,23 @@ package.path = package.path .. ";./dlux-suite/libs/?.lua;./dlux-suite/libs/?/ini
 package.cpath = package.cpath .. ";./dlux-suite/libs/?.so;./dlux-suite/libs/?.dll"
 
 
-
-_G.class = require("log30")
 _G.Yoga = require("luyoga")
 
-require("dlux-suite.components.primitives.UIDefine")
+-- _G.class = require("log30")
+-- _G.CommonClass = require("dlux-suite.utils.CommonClass")
 
-_G.utf8 = require "utf8"
-_G.point = require "dlux-suite.utils.utils"
+-- require("dlux-suite.components.primitives.UIDefine")
 
-_G.theme = require "dlux-suite.components.UITheme"
+-- _G.utf8 = require "utf8"
+-- _G.point = require "dlux-suite.utils.utils"
+
+-- _G.theme = require "dlux-suite.components.UITheme"
 
 
-_G.UIEvent = require "dlux-suite.components.primitives.UIEvent"
-_G.UIControl = require "dlux-suite.components.primitives.UIControl"
-_G.UIRoot = require "dlux-suite.components.primitives.UIRoot"
-_G.UIManager = require "dlux-suite.components.primitives.UIManager"
+-- _G.UIEvent = require "dlux-suite.components.primitives.UIEvent"
+-- _G.UIControl = require "dlux-suite.components.primitives.UIControl"
+-- _G.UIRoot = require "dlux-suite.components.primitives.UIRoot"
+-- _G.UIManager = require "dlux-suite.components.primitives.UIManager"
 
 
 local formatting
@@ -47,17 +48,17 @@ end
 
 
 
-return {
-    UInputManager = UIManager,
-    UIRoot = UIRoot,
-    GUI = {
-        UIButton = require "dlux-suite.components.base.UIButton",
-        UILabel = require "dlux-suite.components.base.UILabel",
-        UIImage = require "dlux-suite.components.base.UIImage",
-        UIScrollBar = require "dlux-suite.components.base.UIScrollBar",
-        UIContent = require "dlux-suite.components.base.UIContent",
-        UICheckBox = require "dlux-suite.components.base.UICheckBox",
-        UIProgressBar = require "dlux-suite.components.base.UIProgressBar",
-        UIEditText = require "dlux-suite.components.base.UIEditText",
-    }
-}
+-- return {
+--     UInputManager = UIManager,
+--     UIRoot = UIRoot,
+--     GUI = {
+--         UIButton = require "dlux-suite.components.base.UIButton",
+--         UILabel = require "dlux-suite.components.base.UILabel",
+--         UIImage = require "dlux-suite.components.base.UIImage",
+--         UIScrollBar = require "dlux-suite.components.base.UIScrollBar",
+--         UIContent = require "dlux-suite.components.base.UIContent",
+--         UICheckBox = require "dlux-suite.components.base.UICheckBox",
+--         UIProgressBar = require "dlux-suite.components.base.UIProgressBar",
+--         UIEditText = require "dlux-suite.components.base.UIEditText",
+--     }
+-- }

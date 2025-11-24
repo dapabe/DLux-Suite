@@ -78,8 +78,7 @@ end
 -------------------------------------
 function UICheckBox:onDraw()
     local box = self:getBoundingBox()
-    local x, y = box.left, box.top
-    local w, h = box:getWidth(), box:getHeight()
+
 
     local r, g, b, a = love.graphics.getColor()
     local color = nil
@@ -98,9 +97,9 @@ function UICheckBox:onDraw()
     love.graphics.setColor(color[1], color[2], color[3], color[4])
     love.graphics.setLineWidth(1)
     if self.selected then
-        love.graphics.rectangle("fill", x, y, self.size, self.size)
+        love.graphics.rectangle("fill", box.left, box.top, self.size, self.size)
     else
-        love.graphics.rectangle("line", x, y, self.size, self.size)
+        love.graphics.rectangle("line", box.left, box.top, self.size, self.size)
     end
     love.graphics.setColor(r, g, b, a)
 end

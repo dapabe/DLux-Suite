@@ -129,23 +129,25 @@ function UIScrollBar:onBarMove(x, y, dx, dy)
     if not self.barDown then return end
 
     local bar = self.bar
+    local bbb = bar:getBoundingBox()
+    local sbW, sbH = self:getSize()
 
     if self.dir == "vertical" then
-        local after = bar:getY() + dy
+        local after = bbb.top + dy
         if after < 0 then
             after = 0
-        elseif after + bar:getHeight() > self:getHeight() then
-            after = self:getHeight() - bar:getHeight()
+        elseif after + bbb.h > sbH then
+            after = sbH - bbb.h
         end
-        self.barPosRatio = after / (self:getHeight() - bar:getHeight())
+        self.barPosRatio = after / (sbH - bbb.h)
     else
-        local after = bar:getX() + dx
+        local after = bbb.left + dx
         if after < 0 then
             after = 0
-        elseif after + bar:getWidth() > self:getWidth() then
-            after = self:getWidth() - bar:getWidth()
+        elseif after + bbb.w > sbW then
+            after = sbW - bbb.w
         end
-        self.barPosRatio = after / (self:getWidth() - bar:getWidth())
+        self.barPosRatio = after / (sbW - bbb.w)
     end
 
     self:setBarPos(self.barPosRatio)
@@ -165,11 +167,11 @@ end
 -------------------------------------
 function UIScrollBar:onBgDown(x, y)
     x, y = self:globalToLocal(x, y)
-
+    local w, h = self:getSize()
     if self.dir == "vertical" then
-        self:setBarPos(y / self:getHeight())
+        self:setBarPos(y / h)
     else
-        self:setBarPos(x / self:getWidth())
+        self:setBarPos(x / w)
     end
 end
 
@@ -185,7 +187,7 @@ end
 -- (override)
 -------------------------------------
 function UIScrollBar:setWidth(width)
-    UIControl.setWidth(self, width)
+    UIControl.setSize(self, width)
     self:reset()
 end
 
@@ -193,7 +195,7 @@ end
 -- (override)
 -------------------------------------
 function UIScrollBar:setHeight(height)
-    UIControl.setHeight(self, height)
+    UIControl.setSize(self, nil, height)
     self:reset()
 end
 

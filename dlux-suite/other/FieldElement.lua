@@ -1,5 +1,5 @@
 ---@type Pressable
-local Pressable = require(string.gsub(..., "%.FieldElement$", "Pressable"))
+local Pressable = require(string.gsub(..., "%FieldElement$", "Pressable"))
 
 
 ---@class FieldElement: Pressable
@@ -33,23 +33,23 @@ end
 -- Love2D API
 -------------------------------------
 
-function FieldElement:draw()
-    -- Draw background and border
-    Pressable.draw(self)
+-- function FieldElement:draw()
+--     -- Draw background and border
+--     Pressable.draw(self)
 
-    -- Draw pointer if focused
-    -- if self.isFocused and math.floor(love.timer.getTime() * 2) % 2 == 0 then
-    --     local layout = self:getBoundingBox()
-    --     local textWidth = self.displayText:getTextWidth()
-    --     local cursorX = layout.left + 10 + textWidth
-    --     local cursorY = layout.top + 10
+--     -- Draw pointer if focused
+--     -- if self.isFocused and math.floor(love.timer.getTime() * 2) % 2 == 0 then
+--     --     local layout = self:getBoundingBox()
+--     --     local textWidth = self.displayText:getTextWidth()
+--     --     local cursorX = layout.left + 10 + textWidth
+--     --     local cursorY = layout.top + 10
 
-    --     love.graphics.setColor(0.1, 0.1, 0.1, 1)
-    --     love.graphics.line(cursorX, cursorY, cursorX, cursorY + layout.height - 20)
-    -- end
+--     --     love.graphics.setColor(0.1, 0.1, 0.1, 1)
+--     --     love.graphics.line(cursorX, cursorY, cursorX, cursorY + layout.height - 20)
+--     -- end
 
-    love.graphics.setColor(1, 1, 1, 1)
-end
+--     love.graphics.setColor(1, 1, 1, 1)
+-- end
 
 -------------------------------------
 -- Internal
@@ -75,7 +75,7 @@ function FieldElement:setValid(isValid)
     self.state = isValid and "normal" or "error"
 end
 
----@param errors table
+---@param errors string[] | nil
 function FieldElement:setError(errors)
     self.errors = errors or {}
 end

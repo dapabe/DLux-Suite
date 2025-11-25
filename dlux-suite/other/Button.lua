@@ -1,4 +1,4 @@
-local Pressable = require(string.gsub((...), "%.Button$", "Pressable"))
+local Pressable = require(string.gsub((...), "%Button$", "Pressable"))
 
 ---@class Button: Pressable
 ---@field text string

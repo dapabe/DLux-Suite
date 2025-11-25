@@ -1,4 +1,4 @@
-package.path = package.path .. ";./dlux-suite/libs/?.lua;./dlux-suite/libs/?/init.lua"
+package.path = package.path .. ";./dlux-suite/libs/?.lua;./dlux-suite/libs/?/init.lua;./dlux-suite/utils/?.lua"
 package.cpath = package.cpath .. ";./dlux-suite/libs/?.so;./dlux-suite/libs/?.dll"
 
 

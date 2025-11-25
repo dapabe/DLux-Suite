@@ -1,5 +1,5 @@
 ---@type View
-local View = require(string.gsub(..., "%.Pressable$", "View"))
+local View = require(string.gsub(..., "%Pressable$", "View"))
 
 ---@alias PressableState "normal" | "pressed" | "hovered" | "disabled"
 
@@ -21,18 +21,19 @@ function Pressable:new()
     instance.isDisabled = false
     instance.longPressDelay = 500 -- ms
 
-    -- Estilos por defecto para estados
-    instance.style = self.style or {
-        pressed = {
-            overlayColor = { 0, 0, 0, 0.1 }
-        },
-        hover = {
-            overlayColor = { 1, 1, 1, 0.1 }
-        },
-        disabled = {
-            overlayColor = { 0.5, 0.5, 0.5, 0.3 }
-        }
-    }
+
+
+    -- {
+    --     pressed = {
+    --         overlayColor = { 0, 0, 0, 0.1 }
+    --     },
+    --     hover = {
+    --         overlayColor = { 1, 1, 1, 0.1 }
+    --     },
+    --     disabled = {
+    --         overlayColor = { 0.5, 0.5, 0.5, 0.3 }
+    --     }
+    -- }
 
     return instance
 end

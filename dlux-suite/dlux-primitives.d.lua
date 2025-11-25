@@ -13,8 +13,8 @@
 ---@class DLux.Primitives.YogaStyling
 ---@field x? number
 ---@field y? number
----@field w? number
----@field h? number
+---@field width? number
+---@field height? number
 ---@field padding? table<number, number> # x/y
 ---@field margin? table<number, number> # x/y
 ---@field flexGrow? number
@@ -30,7 +30,7 @@
 ---@field textColor? table<number, number, number, number>
 ---@field fontSize? number
 ---@field font? love.Font
----@field bgColor? table<number, number, number, number>
+---@field backgroundColor? table<number, number, number, number>
 ---@field borderColor? table<number, number, number, number>
 ---@field borderWidth? number
 ---@field debugOutline? boolean # Default `false`

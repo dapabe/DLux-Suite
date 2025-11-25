@@ -1,4 +1,6 @@
 local applyNodeStyle = require "applyNodeStyle"
+---@type DLux.Primitives.MergedStyling
+local defaultStyle = require(string.gsub(..., "%other.Element$", "theme.defaultStyle"))
 
 ---@class Element
 ---@field node luyoga.Node
@@ -6,7 +8,7 @@ local applyNodeStyle = require "applyNodeStyle"
 ---@field children Element[]
 ---@field style DLux.Primitives.MergedStyling
 ---@field props table
----@field eventHandlers table
+---@field eventHandlers table<string, function>
 local Element = {}
 Element.__index = Element
 
@@ -20,7 +22,7 @@ function Element:new()
         node = Yoga.Node.new(),
         parentNode = nil,
         children = {},
-        style = {},
+        style = defaultStyle,
         props = {},
         eventHandlers = {}
     }, self)
@@ -30,11 +32,12 @@ end
 
 ---@param parent Element
 function Element:setParent(parent)
-    self.parentNode = parent
+    self.parentElement = parent
 end
 
 ---@param child Element
 function Element:addChild(child)
+    assert(type(child.parentElement) == "nil", "Attempting to add a child but that child already has a parent")
     child:setParent(self)
     self.node:insertChild(child.node, #self.children + 1)
     table.insert(self.children, child)
@@ -47,7 +50,6 @@ function Element:update(dt)
 end
 
 function Element:draw()
-    error(("Method <%s> not inplemented"):format(debug.getinfo(self.draw)))
 end
 
 function Element:setProps(props)
@@ -113,9 +115,16 @@ end
 -- Layout
 -------------------------------------
 
+local function TableConcat(t1, t2)
+    for i = 1, #t2 do
+        t1[#t1 + 1] = t2[i]
+    end
+    return t1
+end
+
 ---@param style DLux.Primitives.MergedStyling
 function Element:applyStyle(style)
-    self.style = style
+    self.style = TableConcat(self.style, style)
     local recalc = applyNodeStyle(self.node.style, style)
     if recalc then self:_needsRecalc() end
 end

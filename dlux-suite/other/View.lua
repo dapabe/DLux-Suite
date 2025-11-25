@@ -1,4 +1,4 @@
-local Element = require(string.gsub((...), "%.View$", "Element"))
+local Element = require(string.gsub((...), "%View$", "Element"))
 
 ---@class View: Element
 local View = setmetatable({}, Element)
@@ -15,8 +15,8 @@ function View:draw()
     local layout = self:getBoundingBox()
     local style = self.style
 
-    if style.bgColor then
-        love.graphics.setColor(style.bgColor)
+    if style.backgroundColor then
+        love.graphics.setColor(style.backgroundColor)
         love.graphics.rectangle("fill", layout.left, layout.top, layout.width, layout.height)
     end
 

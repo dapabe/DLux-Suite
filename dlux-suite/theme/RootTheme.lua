@@ -7,13 +7,13 @@ local RootTheme = {
 
     -- Estilos base para componentes
     button = {
-        bgColor = { 0.2, 0.4, 0.8, 1 },
+        backgroundColor = { 0.2, 0.4, 0.8, 1 },
         textColor = { 1, 1, 1, 1 },
         padding = { 10, 5 }
     },
 
     container = {
-        bgColor = { 1, 1, 1, 0 },
+        backgroundColor = { 1, 1, 1, 0 },
         margin = { 0, 0 }
     }
 }

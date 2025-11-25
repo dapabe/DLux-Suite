@@ -1,7 +1,7 @@
 ---@type FieldElement
-local FieldElement = require(string.gsub(..., "%.TextField$", "FieldElement"))
+local FieldElement = require(string.gsub(..., "%TextField$", "FieldElement"))
 ---@type Text
-local Text = require(string.gsub(..., "%.TextField$", "Text"))
+local Text = require(string.gsub(..., "%TextField$", "Text"))
 
 ---@class TextField: FieldElement
 ---@field displayedText Text
@@ -9,16 +9,16 @@ local Text = require(string.gsub(..., "%.TextField$", "Text"))
 local TextField = setmetatable({}, FieldElement)
 TextField.__index = TextField
 
+---@param value? string
 ---@param type? "text" | "password" # Defaults to `text`
-function TextField:new(type)
+function TextField:new(value, type)
     ---@class TextField
     local instance = FieldElement:new()
-
     setmetatable(instance, TextField)
 
     instance.type = type or "text"
-    instance.displayedText = Text:new()
-    instance.displayedText:applyStyle({ flexGrow = 1, textAlign = "left" })
+    instance.displayedText = Text:new(value)
+    instance.displayedText:applyStyle(instance.style)
 
     instance:addChild(instance.displayedText)
     instance:updateDisplayedValue()
@@ -43,21 +43,25 @@ function TextField:draw()
     love.graphics.setColor(1, 1, 1, 1)
 end
 
+function TextField:applyStyle(style)
+    -- FieldElement.applyStyle(self, style)
+    self.displayedText:applyStyle(style)
+end
+
 function TextField:updateDisplayedValue()
     local displayText = self.value
-    if displayText == "" and not self.isFocused then
-        displayText = self.placeholder
-        self.displayedText.style.textColor = { 0.5, 0.5, 0.5, 1 }
-    else
-        self.displayedText.style.textColor = { 0.1, 0.1, 0.1, 1 }
-    end
+    -- if displayText == "" and not self.isFocused then
+    --     displayText = self.placeholder
+    --     self.displayedText.style.textColor = { 0.5, 0.5, 0.5, 1 }
+    -- else
+    --     self.displayedText.style.textColor = { 0.1, 0.1, 0.1, 1 }
+    -- end
 
-    -- Ocultar texto si es password
-    if self.type == "password" and self.value ~= "" then
-        displayText = string.rep("•", #self.value)
-    end
+    -- if self.type == "password" and self.value ~= "" then
+    --     displayText = string.rep("•", #self.value)
+    -- end
 
-    self.displayedText:setText(displayText)
+    -- self.displayedText:setText(displayText)
 end
 
 function TextField:handlePress(x, y)

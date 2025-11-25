@@ -1,15 +1,18 @@
-local Element = require(string.gsub(..., "$Form%", "Element"))
+local Element = require(string.gsub(..., "%Form$", "Element"))
+
+
 
 
 ---@class Form: Element
 ---@field fields table<string, FieldElement>
----@field validators table<string, fun(value: any): boolean, table>
+---@field validators table<string, fun(value: any): boolean, nil | string[]>
 ---@field submitHandler function
 ---@field currentFocus FieldElement | nil
 local Form = setmetatable({}, Element)
 Form.__index = Form
 
 function Form:new()
+    ---@class Form
     local instance = Element:new()
     setmetatable(instance, Form)
 
@@ -24,7 +27,7 @@ end
 
 ---@param name string
 ---@param fieldElement FieldElement
----@param validator fun(value: any): boolean, table
+---@param validator fun(value: any): boolean, nil | string[]
 ---@return Form
 function Form:addField(name, fieldElement, validator)
     self.fields[name] = fieldElement
@@ -54,7 +57,7 @@ end
 function Form:validateField(name, value)
     local validator = self.validators[name]
     local isValid = true
-    local errors = {}
+    local errors = nil
 
     if validator then
         isValid, errors = validator(value)

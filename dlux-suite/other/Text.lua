@@ -1,30 +1,32 @@
-local Element = require(string.gsub((...), "%.Text$", "Element"))
+---@type Element
+local Element = require(string.gsub((...), "%Text$", "Element"))
 
 ---@class Text: Element
----@field value string
+---@field value string | nil
 local Text = setmetatable({}, Element)
 Text.__index = Text
 
-function Text:new()
+---@param value? string
+---@param fontPath? string
+function Text:new(value, fontPath)
     ---@class Text
     local instance = Element:new()
     setmetatable(instance, Text)
 
-    instance.value = ""
-    instance.style.font = love.graphics.getFont()
+    instance.value = value or ""
+    -- instance.style = instance.style or {}
+    -- instance.style.font = love.graphics.newFont(12)
 
     return instance
 end
 
 function Text:draw()
     local layout = self:getBoundingBox()
-    local style = self.style
 
-    love.graphics.setColor(style.textColor or { 1, 1, 1, 1 })
+    love.graphics.setColor(self.style.textColor)
+    -- love.graphics.set
 
-    love.graphics.setFont(style.font)
-
-    local align = style.textAlign or "left"
+    local align = self.style.textAlign or "left"
     local x = layout.left
 
     if align == "center" then
@@ -32,14 +34,17 @@ function Text:draw()
     elseif align == "right" then
         x = layout.left + layout.width
     end
+    print(self.node.layout:getWidth())
+    if self.value ~= nil and #self.value > 0 then
+        love.graphics.printf(self.value, x, layout.top, layout.width, align)
+    end
 
-    love.graphics.printf(self.text, x, layout.top, layout.width, align)
     love.graphics.setColor(1, 1, 1, 1) -- Reset color
 end
 
 ---@param text string
 function Text:setText(text)
-    self.text = text
+    self.value = text
 end
 
 function Text:getTextWidth()
